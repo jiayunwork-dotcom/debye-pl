@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>debye-pl · 德拜屏蔽核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>debye-pl</h1>
+  <p class="sub">等离子体德拜屏蔽核算 · λD / ωp / N_D</p>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="toolbar">
+      <button id="btnExample">加载示例 (glow-1e16)</button>
+      <button id="btnSolve" class="primary">计算</button>
+      <button id="btnScan">密度扫描</button>
+      <span id="status" class="status"></span>
+    </div>
+    <textarea id="input" spellcheck="false" rows="10"></textarea>
+    <p class="hint">参数：electron_temperature（K）、density（m⁻³）、ion_charge（可选，默认 1）。示例为辉光放电数量级，λD 应为微米量级。</p>
+  </section>
+
+  <section class="panel">
+    <h2>核算结果</h2>
+    <div id="summary" class="summary"></div>
+    <table id="resultTable" class="data">
+      <thead>
+        <tr>
+          <th>量</th><th>值</th><th>说明</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>德拜长度随密度变化（来自 /api/scan）</h2>
+    <svg id="scanChart" viewBox="0 0 680 360" role="img" aria-label="德拜长度密度扫描折线"></svg>
+    <div id="scanInfo" class="scan-info"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

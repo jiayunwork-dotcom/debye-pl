@@ -1,0 +1,6 @@
+{
+  "density_start": 1e14,
+  "density_end": 1e19,
+  "electron_temperature": 20000,
+  "samples": 1024
+}

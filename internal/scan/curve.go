@@ -60,16 +60,7 @@ func Interpolate(r Result, d float64) (float64, bool) {
 // the first and last sample. It is used to slim the payload for very
 // dense scans without breaking the visual shape.
 func Downsample(r Result, k int) Result {
-	if k <= 1 || len(r.Points) <= 2 {
-		return r
-	}
-	out := make([]Point, 0, len(r.Points)/k+2)
-	for i, p := range r.Points {
-		if i == 0 || i == len(r.Points)-1 || i%k == 0 {
-			out = append(out, p)
-		}
-	}
-	return Result{Options: r.Options, Points: out}
+	return liveDownsample(r, k)
 }
 
 // EffectiveSamples returns how many points survive a downsampling by

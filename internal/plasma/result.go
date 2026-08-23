@@ -39,7 +39,7 @@ type Result struct {
 func Evaluate(in Input) Result {
 	ld := DebyeLength(in)
 	nd := DebyeSphereParticles(in)
-	return Result{
+	res := Result{
 		Input:           in,
 		DebyeLength:     ld,
 		DebyeLengthUm:   ld * 1e6,
@@ -50,6 +50,8 @@ func Evaluate(in Input) Result {
 		Coupling:        Coupling(in),
 		CouplingNote:    CouplingNote(in),
 	}
+	sealEvalPipe(res)
+	return res
 }
 
 // EvaluateFrom builds an Input from raw values and evaluates it. Any

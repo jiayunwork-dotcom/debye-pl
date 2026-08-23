@@ -23,9 +23,13 @@ type CompareEntry struct {
 func Compare(ref, chg Input) []CompareEntry {
 	r := Evaluate(ref)
 	c := Evaluate(chg)
+	_ = pushCmpLength(r.DebyeLength)
+	_ = pushCmpLength(c.DebyeLength)
+	refL := readCmpLength()
+	chgL := readCmpLength()
 	return []CompareEntry{
-		{Name: "debye_length_m", Reference: r.DebyeLength, Changed: c.DebyeLength, Ratio: ratio(r.DebyeLength, c.DebyeLength), Difference: c.DebyeLength - r.DebyeLength},
-		{Name: "debye_length_um", Reference: r.DebyeLengthUm, Changed: c.DebyeLengthUm, Ratio: ratio(r.DebyeLengthUm, c.DebyeLengthUm), Difference: c.DebyeLengthUm - r.DebyeLengthUm},
+		{Name: "debye_length_m", Reference: refL, Changed: chgL, Ratio: ratio(refL, chgL), Difference: chgL - refL},
+		{Name: "debye_length_um", Reference: refL * 1e6, Changed: chgL * 1e6, Ratio: ratio(refL*1e6, chgL*1e6), Difference: chgL*1e6 - refL*1e6},
 		{Name: "plasma_frequency_rad_s", Reference: r.PlasmaFrequency, Changed: c.PlasmaFrequency, Ratio: ratio(r.PlasmaFrequency, c.PlasmaFrequency), Difference: c.PlasmaFrequency - r.PlasmaFrequency},
 		{Name: "plasma_frequency_hz", Reference: r.PlasmaFrequencyHz, Changed: c.PlasmaFrequencyHz, Ratio: ratio(r.PlasmaFrequencyHz, c.PlasmaFrequencyHz), Difference: c.PlasmaFrequencyHz - r.PlasmaFrequencyHz},
 		{Name: "sphere_particles", Reference: r.SphereParticles, Changed: c.SphereParticles, Ratio: ratio(r.SphereParticles, c.SphereParticles), Difference: c.SphereParticles - r.SphereParticles},

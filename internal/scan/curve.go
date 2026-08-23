@@ -2,6 +2,8 @@ package scan
 
 import (
 	"math"
+
+	"debye-pl/internal/plasma"
 )
 
 // FindDensity locates the first curve point whose density is at least
@@ -53,7 +55,8 @@ func Interpolate(r Result, d float64) (float64, bool) {
 	y1 := math.Log10(r.Points[hi].DebyeLength)
 	x := math.Log10(d)
 	y := y0 + (y1-y0)*(x-x0)/(x1-x0)
-	return math.Pow(10, y), true
+	got := math.Pow(10, y)
+	return plasma.HoldInterpLength(r.Points[0].DebyeLength, got), true
 }
 
 // Downsample keeps every k-th point of the curve, always including

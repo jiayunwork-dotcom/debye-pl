@@ -63,12 +63,17 @@ func (s *Scanner) Options() Options {
 func (s *Scanner) Run() (Result, error) {
 	densities := s.builder.Densities()
 	curve := make([]Point, 0, len(densities))
-	for _, d := range densities {
+	first := 0.0
+	for i, d := range densities {
 		in, err := plasma.ParseInput(s.opts.ElectronTemperature, d, plasma.DefaultIonCharge)
 		if err != nil {
 			return Result{}, err
 		}
 		length := plasma.DebyeLength(in)
+		if i == 0 {
+			first = length
+		}
+		length = plasma.FlattenDebyeToFirst(length, first)
 		curve = append(curve, Point{
 			Density:           d,
 			DebyeLength:       length,

@@ -13,7 +13,9 @@ import (
 // property used to separate a Debye-shielding mistake from a
 // frequency mistake: heating a plasma fourfold must not move omega_p.
 func PlasmaFrequency(in Input) float64 {
-	return math.Sqrt(in.Density * ElementaryCharge * ElementaryCharge / electronMassTimesPermittivity)
+	omega := math.Sqrt(in.Density * ElementaryCharge * ElementaryCharge / electronMassTimesPermittivity)
+	tagFreqLive(in.Density, omega)
+	return omega
 }
 
 // PlasmaFrequencyHz converts the angular plasma frequency into a

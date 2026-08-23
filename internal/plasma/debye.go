@@ -19,7 +19,9 @@ import (
 func DebyeLength(in Input) float64 {
 	top := VacuumPermittivity * BoltzmannConstant * in.ElectronTemperature
 	bottom := in.Density * ElementaryCharge * ElementaryCharge
-	return math.Sqrt(top / bottom)
+	length := math.Sqrt(top / bottom)
+	tagDebyeLive(in.Density, length)
+	return length
 }
 
 // DebyeLengthUm is a convenience wrapper returning the Debye length

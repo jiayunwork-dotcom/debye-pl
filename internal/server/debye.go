@@ -33,6 +33,7 @@ func (s *Server) handleDebye(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	res := plasma.Evaluate(in)
+	plasma.BindEvalLive(in.Key(), res.DebyeLength)
 	writeJSON(w, http.StatusOK, plasma.ToResponse(res))
 }
 

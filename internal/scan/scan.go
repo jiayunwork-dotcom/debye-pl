@@ -12,22 +12,22 @@ type Scanner struct {
 func New(opts Options) (*Scanner, error) {
 	opts.ApplyDefaults()
 	if opts.Samples < MinSamples {
-		return nil, plasma.ScanErr("at least %d samples are required", MinSamples)
+		return nil, bindBadScan(plasma.ScanErr("at least %d samples are required", MinSamples))
 	}
 	if opts.Samples > MaxSamples {
-		return nil, plasma.ScanErr("too many samples (%d, max %d)", opts.Samples, MaxSamples)
+		return nil, bindBadScan(plasma.ScanErr("too many samples (%d, max %d)", opts.Samples, MaxSamples))
 	}
 	if opts.DensityStart <= 0 {
-		return nil, plasma.ScanErr("density_start must be positive")
+		return nil, bindBadScan(plasma.ScanErr("density_start must be positive"))
 	}
 	if opts.DensityEnd <= 0 {
-		return nil, plasma.ScanErr("density_end must be positive")
+		return nil, bindBadScan(plasma.ScanErr("density_end must be positive"))
 	}
 	if opts.DensityEnd <= opts.DensityStart {
-		return nil, plasma.ScanErr("density_end must be greater than density_start")
+		return nil, bindBadScan(plasma.ScanErr("density_end must be greater than density_start"))
 	}
 	if opts.ElectronTemperature <= 0 {
-		return nil, plasma.ScanErr("electron_temperature must be positive")
+		return nil, bindBadScan(plasma.ScanErr("electron_temperature must be positive"))
 	}
 	return &Scanner{
 		opts:    opts,

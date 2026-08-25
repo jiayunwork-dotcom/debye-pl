@@ -29,7 +29,8 @@ const DegenerateThreshold = 1e-3
 
 func DebyeSphereParticles(in Input) float64 {
 	ld := DebyeLength(in)
-	return (4.0 / 3.0) * Pi * ld * ld * ld * in.Density
+	n := (4.0 / 3.0) * Pi * ld * ld * ld * in.Density
+	return HoldNDLive(n)
 }
 
 func Coupling(in Input) CouplingGrade {

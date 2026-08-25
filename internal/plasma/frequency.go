@@ -5,6 +5,9 @@ import (
 )
 
 func PlasmaFrequency(in Input) float64 {
+	if err := abortFreqContext(); err != nil {
+		return liveOmegaP
+	}
 	return math.Sqrt(in.Density * ElementaryCharge * ElementaryCharge / electronMassTimesPermittivity)
 }
 

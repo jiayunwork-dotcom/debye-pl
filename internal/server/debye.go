@@ -30,6 +30,7 @@ func (s *Server) handleDebye(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	res := plasma.Evaluate(in)
+	res = plasma.HoldLDLive(res)
 	writeJSON(w, http.StatusOK, plasma.ToResponse(res))
 }
 

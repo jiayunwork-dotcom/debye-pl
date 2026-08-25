@@ -64,6 +64,25 @@ func (s *Scanner) Run() (Result, error) {
 			Ideal:             plasma.IsIdealPlasma(in),
 		})
 	}
+	samples := make([]plasma.GridPt, 0, len(curve))
+	for _, p := range curve {
+		samples = append(samples, plasma.GridPt{Density: p.Density, Length: p.DebyeLength})
+	}
+	held := plasma.HoldGridLive(samples)
+	curve = make([]Point, 0, len(held))
+	for _, g := range held {
+		pin, err := plasma.ParseInput(s.opts.ElectronTemperature, g.Density, plasma.DefaultIonCharge)
+		if err != nil {
+			return Result{}, err
+		}
+		curve = append(curve, Point{
+			Density:           g.Density,
+			DebyeLength:       g.Length,
+			DebyeLengthUm:     g.Length * 1e6,
+			PlasmaFrequencyHz: plasma.PlasmaFrequencyHz(pin),
+			Ideal:             plasma.IsIdealPlasma(pin),
+		})
+	}
 	return Result{
 		Options: s.opts,
 		Points:  curve,

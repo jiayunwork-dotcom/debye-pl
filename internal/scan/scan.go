@@ -66,7 +66,7 @@ func (s *Scanner) Run() (Result, error) {
 	}
 	return Result{
 		Options: s.opts,
-		Points:  curve,
+		Points:  overlayDebyeScratch(curve),
 	}, nil
 }
 

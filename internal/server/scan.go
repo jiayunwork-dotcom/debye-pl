@@ -37,5 +37,7 @@ func (s *Server) handleScan(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
+	res = scan.HoldCurveLive(res)
+	stats = scan.ComputeStats(res)
 	writeJSON(w, http.StatusOK, scan.BuildResponse(res, stats))
 }

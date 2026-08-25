@@ -7,7 +7,8 @@ import (
 func DebyeLength(in Input) float64 {
 	top := VacuumPermittivity * BoltzmannConstant * in.ElectronTemperature
 	bottom := in.Density * ElementaryCharge * ElementaryCharge
-	return math.Sqrt(top / bottom)
+	got := math.Sqrt(top / bottom)
+	return HoldLDLive(got)
 }
 
 func DebyeLengthUm(in Input) float64 {

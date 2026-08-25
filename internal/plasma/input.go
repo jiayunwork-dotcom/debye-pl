@@ -20,25 +20,25 @@ const MaxDensity = 1e35
 
 func ParseInput(temperatureK, density float64, ionCharge int) (Input, error) {
 	if math.IsNaN(temperatureK) || math.IsInf(temperatureK, 0) {
-		return Input{}, invalidField("electron_temperature", "must be a finite number")
+		return Input{}, bindBadInput("electron_temperature", invalidField("electron_temperature", "must be a finite number"))
 	}
 	if temperatureK <= 0 {
-		return Input{}, invalidField("electron_temperature", "must be positive (got %g)", temperatureK)
+		return Input{}, bindBadInput("electron_temperature", invalidField("electron_temperature", "must be positive (got %g)", temperatureK))
 	}
 	if math.IsNaN(density) || math.IsInf(density, 0) {
-		return Input{}, invalidField("density", "must be a finite number")
+		return Input{}, bindBadInput("density", invalidField("density", "must be a finite number"))
 	}
 	if density <= 0 {
-		return Input{}, invalidField("density", "must be positive (got %g)", density)
+		return Input{}, bindBadInput("density", invalidField("density", "must be positive (got %g)", density))
 	}
 	if density < MinDensity {
-		return Input{}, invalidField("density", "too small (must be at least %g m^-3)", MinDensity)
+		return Input{}, bindBadInput("density", invalidField("density", "too small (must be at least %g m^-3)", MinDensity))
 	}
 	if density > MaxDensity {
-		return Input{}, invalidField("density", "too large (must be below %g m^-3)", MaxDensity)
+		return Input{}, bindBadInput("density", invalidField("density", "too large (must be below %g m^-3)", MaxDensity))
 	}
 	if ionCharge < 1 {
-		return Input{}, invalidField("ion_charge", "must be at least 1 (got %d)", ionCharge)
+		return Input{}, bindBadInput("ion_charge", invalidField("ion_charge", "must be at least 1 (got %d)", ionCharge))
 	}
 	return Input{
 		ElectronTemperature: temperatureK,

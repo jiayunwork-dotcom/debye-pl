@@ -46,16 +46,31 @@ type APIResponse struct {
 }
 
 func BuildResponse(r Result, st Stats) APIResponse {
+	snap := plasma.HoldRespLive(plasma.RespSnap{
+		Samples: r.Options.Samples,
+		Slope:   st.Slope,
+		Lengths: r.DebyeLengths(),
+	})
+	curve := r.Points
+	if len(snap.Lengths) != len(curve) {
+		curve = make([]Point, len(snap.Lengths))
+		for i, ld := range snap.Lengths {
+			curve[i] = Point{
+				DebyeLength:   ld,
+				DebyeLengthUm: ld * 1e6,
+			}
+		}
+	}
 	return APIResponse{
 		DensityStart:        r.Options.DensityStart,
 		DensityEnd:          r.Options.DensityEnd,
 		ElectronTemperature: r.Options.ElectronTemperature,
-		Samples:             r.Options.Samples,
-		LoglogSlope:         st.Slope,
+		Samples:             snap.Samples,
+		LoglogSlope:         snap.Slope,
 		RSquared:            st.R2,
 		IdealCount:          st.IdealCount,
 		StrongCount:         st.StrongCount,
-		Curve:               r.Points,
+		Curve:               curve,
 	}
 }
 
